@@ -220,8 +220,8 @@ async function addFiles(files){
                   blob, preview:URL.createObjectURL(blob) });
     }catch(e){ bad.push(file.name); }
   }
-  if(bad.length) setMsg('Bu dosyalar açılamadı (HEIC olabilir, JPG olarak kaydedin): '+bad.join(', '),'bad');
   render();
+  if(bad.length) setMsg('Bu dosyalar açılamadı (HEIC olabilir, önce JPG\'ye çevirin): '+bad.join(', '),'bad');
 }
 
 /* ---------- arayüz ---------- */
