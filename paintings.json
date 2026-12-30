@@ -1,0 +1,312 @@
+[
+  {
+    "id": "IMG_8049",
+    "dosya": "eserler/IMG_8049.jpg",
+    "boyut": "16 x 24 cm",
+    "malzeme": "kağıt üzeri yağlıboya",
+    "fiyat": 8000,
+    "satildi": false,
+    "en": 900,
+    "boy": 609
+  },
+  {
+    "id": "IMG_8018",
+    "dosya": "eserler/IMG_8018.jpg",
+    "boyut": "16 x 24 cm",
+    "malzeme": "kağıt üzeri yağlıboya",
+    "fiyat": 8000,
+    "satildi": false,
+    "en": 900,
+    "boy": 675
+  },
+  {
+    "id": "IMG_7621",
+    "dosya": "eserler/IMG_7621.jpg",
+    "boyut": "30 x 40 cm",
+    "malzeme": "tuval üzeri yağlıboya",
+    "fiyat": 15000,
+    "satildi": false,
+    "en": 900,
+    "boy": 675
+  },
+  {
+    "id": "IMG_7426",
+    "dosya": "eserler/IMG_7426.jpg",
+    "boyut": "30 x 40 cm",
+    "malzeme": "tuval üzeri yağlıboya",
+    "fiyat": 15000,
+    "satildi": false,
+    "en": 900,
+    "boy": 675
+  },
+  {
+    "id": "IMG_6224",
+    "dosya": "eserler/IMG_6224.jpg",
+    "boyut": "30 x 40 cm",
+    "malzeme": "tuval üzeri yağlıboya",
+    "fiyat": 15000,
+    "satildi": false,
+    "en": 900,
+    "boy": 661
+  },
+  {
+    "id": "IMG_5892",
+    "dosya": "eserler/IMG_5892.jpg",
+    "boyut": "15 x 20 cm",
+    "malzeme": "ahşap üzeri yağlıboya",
+    "fiyat": 8000,
+    "satildi": false,
+    "en": 900,
+    "boy": 675
+  },
+  {
+    "id": "IMG_5874",
+    "dosya": "eserler/IMG_5874.jpg",
+    "boyut": "30 x 40 cm",
+    "malzeme": "tuval üzeri yağlıboya",
+    "fiyat": 15000,
+    "satildi": false,
+    "en": 900,
+    "boy": 675
+  },
+  {
+    "id": "IMG_5030",
+    "dosya": "eserler/IMG_5030.jpg",
+    "boyut": "30 x 40 cm",
+    "malzeme": "ahşap üzeri yağlıboya",
+    "fiyat": 15000,
+    "satildi": false,
+    "en": 900,
+    "boy": 671
+  },
+  {
+    "id": "IMG_4530",
+    "dosya": "eserler/IMG_4530.jpg",
+    "boyut": "30 x 40 cm",
+    "malzeme": "ahşap üzeri yağlıboya",
+    "fiyat": 15000,
+    "satildi": false,
+    "en": 900,
+    "boy": 659
+  },
+  {
+    "id": "IMG_4140",
+    "dosya": "eserler/IMG_4140.jpg",
+    "boyut": "30 x 40 cm",
+    "malzeme": "ahşap üzeri yağlıboya",
+    "fiyat": 15000,
+    "satildi": false,
+    "en": 900,
+    "boy": 665
+  },
+  {
+    "id": "IMG_4086",
+    "dosya": "eserler/IMG_4086.jpg",
+    "boyut": "30 x 40 cm",
+    "malzeme": "ahşap üzeri yağlıboya",
+    "fiyat": 15000,
+    "satildi": false,
+    "en": 900,
+    "boy": 666
+  },
+  {
+    "id": "IMG_4018",
+    "dosya": "eserler/IMG_4018.jpg",
+    "boyut": "15 x 20 cm",
+    "malzeme": "ahşap üzeri yağlıboya",
+    "fiyat": 8000,
+    "satildi": false,
+    "en": 900,
+    "boy": 669
+  },
+  {
+    "id": "IMG_7986",
+    "dosya": "eserler/IMG_7986.jpg",
+    "boyut": "20 x 30 cm",
+    "malzeme": "pres tuval üzeri yağlıboya",
+    "fiyat": 8000,
+    "satildi": false,
+    "en": 655,
+    "boy": 900
+  },
+  {
+    "id": "IMG_0284",
+    "dosya": "eserler/IMG_0284.jpg",
+    "boyut": "20 x 30 cm",
+    "malzeme": "yağlıboya",
+    "fiyat": null,
+    "satildi": true,
+    "en": 900,
+    "boy": 591
+  },
+  {
+    "id": "IMG_5570",
+    "dosya": "eserler/IMG_5570.jpg",
+    "boyut": "30 x 40 cm",
+    "malzeme": "yağlıboya",
+    "fiyat": null,
+    "satildi": true,
+    "en": 900,
+    "boy": 678
+  },
+  {
+    "id": "IMG_4814",
+    "dosya": "eserler/IMG_4814.jpg",
+    "boyut": "30 x 40 cm",
+    "malzeme": "yağlıboya",
+    "fiyat": null,
+    "satildi": true,
+    "en": 900,
+    "boy": 667
+  },
+  {
+    "id": "IMG_3966",
+    "dosya": "eserler/IMG_3966.jpg",
+    "boyut": "20 x 30 cm",
+    "malzeme": "yağlıboya",
+    "fiyat": null,
+    "satildi": true,
+    "en": 900,
+    "boy": 668
+  },
+  {
+    "id": "IMG_2628",
+    "dosya": "eserler/IMG_2628.jpg",
+    "boyut": "30 x 40 cm",
+    "malzeme": "yağlıboya",
+    "fiyat": null,
+    "satildi": true,
+    "en": 900,
+    "boy": 678
+  },
+  {
+    "id": "IMG_2377",
+    "dosya": "eserler/IMG_2377.jpg",
+    "boyut": "30 x 40 cm",
+    "malzeme": "yağlıboya",
+    "fiyat": null,
+    "satildi": true,
+    "en": 900,
+    "boy": 670
+  },
+  {
+    "id": "IMG_7282",
+    "dosya": "eserler/IMG_7282.jpg",
+    "boyut": "20 x 20 cm",
+    "malzeme": "yağlıboya",
+    "fiyat": null,
+    "satildi": true,
+    "en": 900,
+    "boy": 894
+  },
+  {
+    "id": "IMG_20210922_114026",
+    "dosya": "eserler/IMG_20210922_114026.jpg",
+    "boyut": "15 x 20 cm",
+    "malzeme": "yağlıboya",
+    "fiyat": null,
+    "satildi": true,
+    "en": 900,
+    "boy": 669
+  },
+  {
+    "id": "IMG_3165",
+    "dosya": "eserler/IMG_3165.jpg",
+    "boyut": "40 x 50 cm",
+    "malzeme": "yağlıboya",
+    "fiyat": null,
+    "satildi": true,
+    "en": 900,
+    "boy": 624
+  },
+  {
+    "id": "IMG_2827",
+    "dosya": "eserler/IMG_2827.jpg",
+    "boyut": "30 x 40 cm",
+    "malzeme": "yağlıboya",
+    "fiyat": null,
+    "satildi": true,
+    "en": 900,
+    "boy": 624
+  },
+  {
+    "id": "IMG_2627",
+    "dosya": "eserler/IMG_2627.jpg",
+    "boyut": "50 x 50 cm",
+    "malzeme": "yağlıboya",
+    "fiyat": null,
+    "satildi": true,
+    "en": 900,
+    "boy": 898
+  },
+  {
+    "id": "IMG_1987",
+    "dosya": "eserler/IMG_1987.jpg",
+    "boyut": "20 x 30 cm",
+    "malzeme": "yağlıboya",
+    "fiyat": null,
+    "satildi": true,
+    "en": 900,
+    "boy": 641
+  },
+  {
+    "id": "IMG_1997",
+    "dosya": "eserler/IMG_1997.jpg",
+    "boyut": "20 x 30 cm",
+    "malzeme": "yağlıboya",
+    "fiyat": null,
+    "satildi": true,
+    "en": 900,
+    "boy": 650
+  },
+  {
+    "id": "IMG_20210922_101855",
+    "dosya": "eserler/IMG_20210922_101855.jpg",
+    "boyut": "15 x 20 cm",
+    "malzeme": "yağlıboya",
+    "fiyat": null,
+    "satildi": true,
+    "en": 900,
+    "boy": 675
+  },
+  {
+    "id": "IMG_0486",
+    "dosya": "eserler/IMG_0486.jpg",
+    "boyut": "20 x 30 cm",
+    "malzeme": "yağlıboya",
+    "fiyat": null,
+    "satildi": true,
+    "en": 900,
+    "boy": 596
+  },
+  {
+    "id": "IMG_8321",
+    "dosya": "eserler/IMG_8321.jpg",
+    "boyut": "20 x 30 cm",
+    "malzeme": "yağlıboya",
+    "fiyat": null,
+    "satildi": true,
+    "en": 900,
+    "boy": 662
+  },
+  {
+    "id": "IMG_8241",
+    "dosya": "eserler/IMG_8241.jpg",
+    "boyut": "30 x 40 cm",
+    "malzeme": "yağlıboya",
+    "fiyat": null,
+    "satildi": true,
+    "en": 900,
+    "boy": 656
+  },
+  {
+    "id": "IMG_3890",
+    "dosya": "eserler/IMG_3890.jpg",
+    "boyut": "15 x 20 cm",
+    "malzeme": "yağlıboya",
+    "fiyat": null,
+    "satildi": true,
+    "en": 900,
+    "boy": 668
+  }
+]

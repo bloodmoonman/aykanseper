@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<meta name="robots" content="noindex,nofollow"/>
+<title>Yönetim — Aykan Seper</title>
+<link rel="icon" type="image/png" href="assets/favicon.png"/>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600&family=Jost:wght@200;300;400;500&display=swap" rel="stylesheet"/>
+<style>
+:root{--ink:#18120a;--clay:#b07238;--sand:#e8d8c0;--linen:#f4ede1;--parch:#faf5ed;--muted:#7a6a58;--line:rgba(176,114,56,.22);--red:#a63d2f;--green:#4f7a3a}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Jost',sans-serif;font-weight:300;background:var(--parch);color:var(--ink);min-height:100vh;padding-bottom:6rem}
+h1,h2{font-family:'Cormorant Garamond',serif;font-weight:300}
+button{font-family:inherit;cursor:pointer}
+.top{display:flex;justify-content:space-between;align-items:center;padding:1rem 5vw;background:var(--linen);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:10}
+.top h1{font-size:1.5rem}
+.top .who{font-size:.72rem;letter-spacing:.08em;color:var(--muted);margin-right:1rem}
+.link{background:none;border:none;color:var(--clay);font-size:.72rem;letter-spacing:.14em;text-transform:uppercase}
+.wrap{max-width:980px;margin:0 auto;padding:2rem 5vw}
+.box{background:var(--linen);border:1px solid var(--line);padding:1.6rem;margin-bottom:2rem}
+.box h2{font-size:1.6rem;margin-bottom:.4rem}
+.hint{font-size:.82rem;color:var(--muted);line-height:1.7;margin-bottom:1rem}
+.hint ol{margin:.5rem 0 .5rem 1.2rem}
+.hint a{color:var(--clay)}
+label{display:block;font-size:.62rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin-bottom:.3rem}
+input[type=text],input[type=password],input[type=number],select{width:100%;background:var(--parch);border:1px solid var(--line);padding:.65rem .75rem;font:inherit;font-size:.92rem;color:var(--ink);border-radius:0;outline:none}
+input:focus{border-color:var(--clay)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1rem}
+.btn{background:var(--clay);color:var(--linen);border:none;padding:.8rem 1.6rem;font-size:.68rem;letter-spacing:.2em;text-transform:uppercase}
+.btn:hover{background:#8a5220}
+.btn:disabled{opacity:.5;cursor:default}
+.btn.ghost{background:transparent;color:var(--clay);border:1px solid var(--clay)}
+.err{color:var(--red);font-size:.85rem;margin-top:.8rem;line-height:1.5}
+.drop{border:1px dashed var(--clay);padding:1.6rem;text-align:center;background:var(--parch)}
+.drop input{display:none}
+.drop span{display:block;font-size:.8rem;color:var(--muted);margin-top:.6rem}
+.items{display:grid;gap:1rem;margin-top:1.2rem}
+.item{display:grid;grid-template-columns:120px 1fr;gap:1rem;background:var(--parch);border:1px solid var(--line);padding:.8rem;position:relative}
+.item.new{border-color:var(--clay)}
+.item.removed{opacity:.45}
+.item.removed img{filter:grayscale(1)}
+.item img{width:120px;height:90px;object-fit:cover;display:block;background:var(--sand)}
+.fields{display:grid;grid-template-columns:1fr 1.4fr 1fr auto auto;gap:.7rem;align-items:end}
+.chk{display:flex;align-items:center;gap:.45rem;font-size:.85rem;padding-bottom:.55rem;white-space:nowrap}
+.chk input{width:18px;height:18px;accent-color:var(--clay)}
+.tag{position:absolute;top:.4rem;left:.4rem;background:var(--clay);color:#fff;font-size:.55rem;letter-spacing:.14em;text-transform:uppercase;padding:.2rem .5rem}
+.del{background:none;border:none;color:var(--red);font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;padding-bottom:.55rem}
+.sub{font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;color:var(--clay);margin:2rem 0 .8rem}
+.bar{position:fixed;left:0;right:0;bottom:0;background:var(--ink);color:#e8d8c0;padding:.9rem 5vw;display:flex;justify-content:space-between;align-items:center;gap:1rem;z-index:20}
+.bar .msg{font-size:.85rem;line-height:1.4}
+.bar .msg.ok{color:#a9d18e}.bar .msg.bad{color:#f1a99b}
+.hidden{display:none!important}
+@media(max-width:720px){
+  .row{grid-template-columns:1fr}
+  .item{grid-template-columns:1fr}
+  .item img{width:100%;height:200px}
+  .fields{grid-template-columns:1fr 1fr}
+  .fields .wide{grid-column:1/-1}
+}
+</style>
+</head>
+<body>
+
+<!-- BAĞLANTI EKRANI -->
+<div id="setup" class="wrap hidden">
+  <h1 style="font-size:2.2rem;margin-bottom:1.2rem">Yönetim paneli</h1>
+  <div class="box">
+    <h2>GitHub bağlantısı</h2>
+    <div class="hint">
+      Bu bilgiler yalnızca bu tarayıcıda saklanır, başka hiçbir yere gönderilmez (sadece GitHub'a).<br/>
+      Anahtarı (token) oluşturmak için:
+      <ol>
+        <li><a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">github.com/settings/personal-access-tokens/new</a> adresini açın</li>
+        <li>Token name: <b>site-yonetim</b> · Expiration: <b>1 yıl</b> (ya da istediğiniz süre)</li>
+        <li>Repository access: <b>Only select repositories</b> → sadece <b>aykanseper</b> reposunu seçin</li>
+        <li>Permissions → Repository permissions → <b>Contents: Read and write</b></li>
+        <li><b>Generate token</b> deyip çıkan kodu aşağıya yapıştırın (kod bir daha gösterilmez)</li>
+      </ol>
+    </div>
+    <div class="row">
+      <div><label for="f-owner">GitHub kullanıcı adı</label><input type="text" id="f-owner" autocomplete="off"/></div>
+      <div><label for="f-repo">Repo adı</label><input type="text" id="f-repo" value="aykanseper" autocomplete="off"/></div>
+    </div>
+    <div class="row">
+      <div><label for="f-branch">Branch</label><input type="text" id="f-branch" value="main" autocomplete="off"/></div>
+      <div><label for="f-token">Token</label><input type="password" id="f-token" autocomplete="off"/></div>
+    </div>
+    <button class="btn" id="connect">Bağlan</button>
+    <div class="err hidden" id="setup-err"></div>
+  </div>
+</div>
+
+<!-- ANA EKRAN -->
+<div id="main" class="hidden">
+  <div class="top">
+    <h1>Yönetim</h1>
+    <div><span class="who" id="who"></span><button class="link" id="logout">Çıkış</button></div>
+  </div>
+  <div class="wrap">
+
+    <div class="box">
+      <h2>Yeni resim ekle</h2>
+      <div class="hint">Fotoğrafları seçin (JPG / PNG). Otomatik küçültülür. Boyutu yazın, fiyatı girin, sonra en alttan <b>Yayınla</b>'ya basın.</div>
+      <label class="drop" for="f-files" style="cursor:pointer">
+        <b style="font-size:.9rem;color:var(--clay);letter-spacing:.14em;text-transform:uppercase">+ Fotoğraf seç</b>
+        <input type="file" id="f-files" accept="image/*" multiple/>
+        <span>iPhone'da HEIC açılmazsa fotoğrafı JPG olarak kaydedin</span>
+      </label>
+      <div class="items" id="new-list"></div>
+    </div>
+
+    <div class="sub">Mevcut eserler <span id="count" style="color:var(--muted)"></span></div>
+    <div class="hint">Satıldı işaretlenen eserlerde fiyat sitede gösterilmez. Silinenler yayınla'ya basana kadar geri alınabilir.</div>
+    <div class="items" id="list"></div>
+  </div>
+
+  <div class="bar">
+    <div class="msg" id="msg">Değişiklik yok</div>
+    <button class="btn" id="publish" disabled>Yayınla</button>
+  </div>
+</div>
+
+<script>
+/* ---- Ayarlar: boyuta göre varsayılan fiyatlar (fiyat alanı boşsa otomatik dolar) ---- */
+const PRICE_BY_SIZE = { '30x40':15000, '40x50':15000, '50x50':15000, '16x24':8000, '20x30':8000, '20x20':8000, '15x20':8000 };
+const MATERIALS = ['tuval üzeri yağlıboya','ahşap üzeri yağlıboya','kağıt üzeri yağlıboya','pres tuval üzeri yağlıboya','yağlıboya'];
+const IMG_DIR = 'eserler';
+const MAX_SIDE = 1600;
+
+const $ = id => document.getElementById(id);
+let cfg = null;                 // {owner, repo, branch, token}
+let loadedSha = null;           // paintings.json sha'sı (çakışma kontrolü)
+let items = [];                 // mevcut eserler: {p:{...}, orig:'json', removed:false}
+let news = [];                  // yeni eklenenler: {p:{...}, blob, preview}
+
+/* ---------- yardımcılar ---------- */
+function el(tag, cls, text){ const e=document.createElement(tag); if(cls) e.className=cls; if(text!==undefined) e.textContent=text; return e; }
+function store(){ try{ return JSON.parse(localStorage.getItem('aykan_admin')||'null'); }catch(e){ return null; } }
+function saveCfg(){ try{ localStorage.setItem('aykan_admin', JSON.stringify(cfg)); }catch(e){} }
+function sizeKey(s){ return (s||'').toLowerCase().replace(/cm/g,'').replace(/\s/g,'').replace(/[×*]/g,'x'); }
+function niceSize(s){ const m=(s||'').match(/(\d+)\s*[x×*]\s*(\d+)/i); return m ? `${m[1]} x ${m[2]} cm` : (s||'').trim(); }
+function setMsg(text, kind){ const m=$('msg'); m.textContent=text; m.className='msg'+(kind?' '+kind:''); }
+
+async function gh(path, opts={}){
+  const r = await fetch('https://api.github.com'+path, {
+    ...opts,
+    headers:{ 'Authorization':'Bearer '+cfg.token, 'Accept':'application/vnd.github+json', 'X-GitHub-Api-Version':'2022-11-28', ...(opts.headers||{}) }
+  });
+  if(!r.ok){
+    let m=''; try{ m=(await r.json()).message; }catch(e){}
+    const err=new Error(`${r.status} ${m}`.trim()); err.status=r.status; throw err;
+  }
+  return r.status===204 ? null : r.json();
+}
+const repoPath = () => `/repos/${encodeURIComponent(cfg.owner)}/${encodeURIComponent(cfg.repo)}`;
+
+function explain(err){
+  if(err.status===401) return 'Token geçersiz ya da süresi dolmuş. Çıkış yapıp yeni bir token girin.';
+  if(err.status===403 || err.status===404) return 'Repoya erişilemedi. Kullanıcı adı / repo adı doğru mu? Token\'da "Contents: Read and write" izni var mı?';
+  if(err.status===409 || err.status===422) return 'GitHub işlemi reddetti ('+err.message+'). Sayfayı yenileyip tekrar deneyin.';
+  return 'Hata: '+err.message;
+}
+
+/* ---------- bağlantı ---------- */
+async function connect(){
+  const btn=$('connect'); $('setup-err').classList.add('hidden');
+  cfg = { owner:$('f-owner').value.trim(), repo:$('f-repo').value.trim(), branch:$('f-branch').value.trim()||'main', token:$('f-token').value.trim() };
+  if(!cfg.owner||!cfg.repo||!cfg.token){ showSetupErr('Tüm alanları doldurun.'); return; }
+  btn.disabled=true;
+  try{
+    await loadPaintings();
+    saveCfg();
+    showMain();
+  }catch(err){
+    cfg=null; showSetupErr(explain(err));
+  }
+  btn.disabled=false;
+}
+function showSetupErr(t){ const e=$('setup-err'); e.textContent=t; e.classList.remove('hidden'); }
+function showMain(){ $('setup').classList.add('hidden'); $('main').classList.remove('hidden'); $('who').textContent=`${cfg.owner}/${cfg.repo}`; render(); }
+function logout(){ try{ localStorage.removeItem('aykan_admin'); }catch(e){} cfg=null; location.reload(); }
+
+/* ---------- veri ---------- */
+async function loadPaintings(){
+  const f = await gh(`${repoPath()}/contents/paintings.json?ref=${encodeURIComponent(cfg.branch)}`);
+  loadedSha = f.sha;
+  const bytes = Uint8Array.from(atob(f.content.replace(/\n/g,'')), c=>c.charCodeAt(0));
+  const list = JSON.parse(new TextDecoder('utf-8').decode(bytes));
+  items = list.map(p=>({ p:{...p}, orig:JSON.stringify(p), removed:false }));
+  news = [];
+}
+
+/* ---------- görsel işleme ---------- */
+async function shrink(file){
+  const url = URL.createObjectURL(file);
+  try{
+    const img = new Image();
+    await new Promise((ok,bad)=>{ img.onload=ok; img.onerror=()=>bad(new Error('decode')); img.src=url; });
+    const s = Math.min(1, MAX_SIDE/Math.max(img.naturalWidth, img.naturalHeight));
+    const w=Math.round(img.naturalWidth*s), h=Math.round(img.naturalHeight*s);
+    const c=document.createElement('canvas'); c.width=w; c.height=h;
+    c.getContext('2d').drawImage(img,0,0,w,h);
+    const blob = await new Promise(r=>c.toBlob(r,'image/jpeg',0.85));
+    return { blob, w, h };
+  } finally { URL.revokeObjectURL(url); }
+}
+function blobToB64(blob){
+  return new Promise((ok,bad)=>{ const r=new FileReader(); r.onload=()=>ok(String(r.result).split(',')[1]); r.onerror=bad; r.readAsDataURL(blob); });
+}
+
+async function addFiles(files){
+  const bad=[];
+  for(const file of files){
+    try{
+      const {blob,w,h} = await shrink(file);
+      const id = 'y-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,6);
+      const last = news.length ? news[news.length-1].p : null;
+      news.push({ p:{ id, dosya:`${IMG_DIR}/${id}.jpg`, boyut:last?last.boyut:'', malzeme:last?last.malzeme:MATERIALS[0], fiyat:null, satildi:false, en:w, boy:h },
+                  blob, preview:URL.createObjectURL(blob) });
+    }catch(e){ bad.push(file.name); }
+  }
+  if(bad.length) setMsg('Bu dosyalar açılamadı (HEIC olabilir, JPG olarak kaydedin): '+bad.join(', '),'bad');
+  render();
+}
+
+/* ---------- arayüz ---------- */
+function fieldsFor(entry, isNew){
+  const p=entry.p, box=el('div','fields');
+  const mk=(label,cls)=>{ const d=el('div',cls||''); d.appendChild(el('label',null,label)); return d; };
+
+  const d1=mk('Boyut'); const i1=el('input'); i1.type='text'; i1.placeholder='30 x 40 cm'; i1.value=p.boyut||'';
+  i1.oninput=()=>{ p.boyut=i1.value; refresh(); };
+  i1.onblur=()=>{ p.boyut=niceSize(p.boyut); i1.value=p.boyut; autoPrice(p,i3); refresh(); };
+  d1.appendChild(i1);
+
+  const d2=mk('Malzeme','wide'); const i2=el('input'); i2.type='text'; i2.setAttribute('list','mats'); i2.value=p.malzeme||'';
+  i2.oninput=()=>{ p.malzeme=i2.value; refresh(); };
+  d2.appendChild(i2);
+
+  const d3=mk('Fiyat (₺)'); const i3=el('input'); i3.type='number'; i3.min='0'; i3.step='100'; i3.value=p.fiyat??''; i3.disabled=!!p.satildi;
+  i3.oninput=()=>{ p.fiyat = i3.value===''?null:Number(i3.value); refresh(); };
+  d3.appendChild(i3);
+
+  const lab=el('label','chk'); const cb=el('input'); cb.type='checkbox'; cb.checked=!!p.satildi;
+  cb.onchange=()=>{ p.satildi=cb.checked; i3.disabled=cb.checked; if(cb.checked) p.fiyat=null; else autoPrice(p,i3); refresh(); };
+  lab.appendChild(cb); lab.appendChild(document.createTextNode('Satıldı'));
+
+  const del=el('button','del', isNew?'Kaldır':(entry.removed?'Geri al':'Sil'));
+  del.type='button';
+  del.onclick=()=>{ if(isNew){ news.splice(news.indexOf(entry),1); } else { entry.removed=!entry.removed; } render(); };
+
+  box.append(d1,d2,d3,lab,del);
+  return box;
+}
+function autoPrice(p,input){
+  if(p.satildi || (p.fiyat!==null && p.fiyat!==undefined && p.fiyat!=='')) return;
+  const v=PRICE_BY_SIZE[sizeKey(p.boyut)];
+  if(v){ p.fiyat=v; input.value=v; }
+}
+function card(entry,isNew){
+  const c=el('div','item'+(isNew?' new':'')+(entry.removed?' removed':''));
+  const img=document.createElement('img'); img.alt=''; img.src=isNew?entry.preview:entry.p.dosya; c.appendChild(img);
+  if(isNew) c.appendChild(el('span','tag','Yeni'));
+  c.appendChild(fieldsFor(entry,isNew));
+  return c;
+}
+function render(){
+  if(!$('mats')){ const dl=document.createElement('datalist'); dl.id='mats'; MATERIALS.forEach(m=>{ const o=document.createElement('option'); o.value=m; dl.appendChild(o); }); document.body.appendChild(dl); }
+  const nl=$('new-list'); nl.replaceChildren(...news.map(n=>card(n,true)));
+  const l=$('list'); l.replaceChildren(...items.map(i=>card(i,false)));
+  $('count').textContent='('+items.filter(i=>!i.removed).length+')';
+  refresh();
+}
+function changes(){
+  const mod=items.filter(i=>!i.removed && JSON.stringify(i.p)!==i.orig).length;
+  const del=items.filter(i=>i.removed).length;
+  return { mod, del, add:news.length, total:mod+del+news.length };
+}
+function refresh(){
+  const c=changes();
+  $('publish').disabled = c.total===0;
+  if(!$('publish').dataset.busy){
+    const parts=[]; if(c.add) parts.push(c.add+' yeni'); if(c.mod) parts.push(c.mod+' düzenlenen'); if(c.del) parts.push(c.del+' silinen');
+    setMsg(c.total? parts.join(' · ')+' — yayınlamak için basın' : 'Değişiklik yok');
+  }
+}
+window.addEventListener('beforeunload',e=>{ if(cfg && changes().total && !$('publish').dataset.busy){ e.preventDefault(); e.returnValue=''; } });
+
+/* ---------- yayınla (tek commit) ---------- */
+async function publish(){
+  const c=changes(); if(!c.total) return;
+  for(const n of news){ if(!n.p.boyut.trim()){ setMsg('Yeni resimlerin boyutunu yazın.','bad'); return; } }
+  const btn=$('publish'); btn.disabled=true; btn.dataset.busy='1';
+  try{
+    setMsg('Kontrol ediliyor…');
+    const cur = await gh(`${repoPath()}/contents/paintings.json?ref=${encodeURIComponent(cfg.branch)}`);
+    if(cur.sha!==loadedSha) throw Object.assign(new Error('paintings.json başka yerden değişmiş'),{status:409});
+
+    const finalList = [ ...news.map(n=>clean(n.p)), ...items.filter(i=>!i.removed).map(i=>clean(i.p)) ];
+    const base = `${repoPath()}/git`;
+
+    setMsg('Resimler yükleniyor…');
+    const entries=[];
+    for(const n of news){
+      const b = await gh(`${base}/blobs`,{method:'POST',body:JSON.stringify({content:await blobToB64(n.blob),encoding:'base64'})});
+      entries.push({ path:n.p.dosya, mode:'100644', type:'blob', sha:b.sha });
+    }
+    const jb = await gh(`${base}/blobs`,{method:'POST',body:JSON.stringify({content:JSON.stringify(finalList,null,2)+'\n',encoding:'utf-8'})});
+    entries.push({ path:'paintings.json', mode:'100644', type:'blob', sha:jb.sha });
+    const deletions = items.filter(i=>i.removed).map(i=>({ path:i.p.dosya, mode:'100644', type:'blob', sha:null }));
+
+    setMsg('Yayınlanıyor…');
+    const ref = await gh(`${base}/ref/heads/${encodeURIComponent(cfg.branch)}`);
+    const parent = ref.object.sha;
+    const pc = await gh(`${base}/commits/${parent}`);
+    const mkTree = list => gh(`${base}/trees`,{method:'POST',body:JSON.stringify({base_tree:pc.tree.sha,tree:list})});
+    let tree;
+    try{ tree = await mkTree([...entries,...deletions]); }
+    catch(e){ if(!deletions.length) throw e; tree = await mkTree(entries); }   // silinecek dosya repoda yoksa yine de devam et
+
+    const msg = `Yönetim: ${c.add} yeni, ${c.mod} düzenleme, ${c.del} silme`;
+    const nc = await gh(`${base}/commits`,{method:'POST',body:JSON.stringify({message:msg,tree:tree.sha,parents:[parent]})});
+    await gh(`${base}/refs/heads/${encodeURIComponent(cfg.branch)}`,{method:'PATCH',body:JSON.stringify({sha:nc.sha})});
+
+    await loadPaintings(); render();
+    setMsg('Yayınlandı ✓ Site 1-2 dakika içinde güncellenir.','ok');
+  }catch(err){
+    setMsg(explain(err),'bad');
+  }
+  delete btn.dataset.busy; btn.disabled = changes().total===0;
+}
+function clean(p){
+  return { id:p.id, dosya:p.dosya, boyut:niceSize(p.boyut), malzeme:(p.malzeme||'').trim(), fiyat:p.satildi?null:(p.fiyat===''||p.fiyat==null?null:Number(p.fiyat)), satildi:!!p.satildi, en:p.en, boy:p.boy };
+}
+
+/* ---------- başlangıç ---------- */
+$('connect').onclick=connect;
+$('logout').onclick=logout;
+$('publish').onclick=publish;
+$('f-files').onchange=async e=>{ const f=[...e.target.files]; e.target.value=''; await addFiles(f); };
+['f-owner','f-repo','f-branch','f-token'].forEach(id=>$(id).addEventListener('keydown',e=>{ if(e.key==='Enter') connect(); }));
+
+(async()=>{
+  const s=store();
+  if(s && s.token){
+    cfg=s;
+    try{ await loadPaintings(); showMain(); return; }
+    catch(err){ $('f-owner').value=s.owner||''; $('f-repo').value=s.repo||'aykanseper'; $('f-branch').value=s.branch||'main'; showSetupErr(explain(err)); cfg=null; }
+  }
+  $('setup').classList.remove('hidden');
+})();
+</script>
+</body>
+</html>
